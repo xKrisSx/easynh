@@ -1,6 +1,7 @@
 package pl.notkris.gtnheasymode.quests;
 
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
@@ -380,6 +381,23 @@ public final class EasyQuests {
         }
         sb.append("\nAll values can be changed in config/gtnheasymode.cfg.");
         return sb.toString();
+    }
+
+    private static int max(int[]... lists) {
+        return Arrays.stream(lists)
+            .flatMapToInt(Arrays::stream)
+            .max()
+            .orElse(0);
+    }
+
+    private static boolean allNonNegative() {
+        return Arrays
+            .stream(
+                new int[][] { Config.cropLowSpreadingVariations, Config.cropMedSpreadingVariations,
+                    Config.cropHighSpreadingVariations, Config.cropLowBreedingVariations,
+                    Config.cropMedBreedingVariations, Config.cropHighBreedingVariations })
+            .flatMapToInt(Arrays::stream)
+            .allMatch(v -> v >= 0);
     }
 
     private static String fmt(double value) {

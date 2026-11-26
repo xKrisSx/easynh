@@ -13,6 +13,7 @@ import cpw.mods.fml.common.event.FMLServerAboutToStartEvent;
 import cpw.mods.fml.common.event.FMLServerStartedEvent;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
+import pl.notkris.gtnheasymode.crops.CropsTweaks;
 import pl.notkris.gtnheasymode.tinkers.TinkersCompat;
 
 @Mod(
@@ -56,6 +57,9 @@ public class GTNHEasyMode {
         }
         if (Config.enableWovenBackpackRecipes && Loader.isModLoaded("Forestry")) {
             BackpackRecipes.register();
+        }
+        if (Loader.isModLoaded(CropsTweaks.CROPSNH_MODID)) {
+            CropsTweaks.postInit();
         }
     }
 

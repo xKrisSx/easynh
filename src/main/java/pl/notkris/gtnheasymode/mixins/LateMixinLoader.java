@@ -35,6 +35,9 @@ public class LateMixinLoader implements ILateMixinLoader {
         if (loadedMods.contains("IguanaTweaksTConstruct")) {
             mixins.add("LevelingLogicMixin");
         }
+        if (loadedMods.contains("cropsnh")) {
+            mixins.add("IndustrialFarmMixin");
+        }
         return mixins;
     }
 }

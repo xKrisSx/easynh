@@ -9,6 +9,7 @@ Addon do **GregTech: New Horizons 2.9.0**, który łagodzi grind, ale nie wywrac
 - **Szybsze receptury GT**: 4x krótszy czas we wszystkich maszynach, multiblokach i assembly line, a przez to też mniej EU łącznie. Paliwa i generatory zostają bez zmian.
 - **Więcej rudy**: 2x drop z naturalnych rud GT / BartWorks / GT++ (także małych i z Ore Drilling Plant). Fortune na rudach GT działa do poziomu VI. Silk touch i rudy postawione przez gracza nie są mnożone.
 - **Tinkers' Construct**: 2x EXP narzędzi, naprawa przywraca co najmniej 10% wytrzymałości na sztabkę, Lapis (Luck) można nałożyć dwa razy (Fortune/Looting VI).
+- **CropsNH**: crops rosną 1.5x szybciej (na crop stickach i w Industrial Farm). Przy propagacji i breedingu staty nigdy nie spadają: bez nawozu mogą wzrosnąć o 1, z ręcznym nawozem o 1-3, z Crop Managerem o 1-5 na pokolenie. Cross crop próbuje co 2 cykle zamiast co 3.
 - **Woven Backpacki z Forestry**: zwykły plecak (Miner's, Digger's, Forester's, Hunter's, Adventurer's, Builder's) na środku stołu i 8 Woven Silk dookoła daje wersję Woven (45 slotów). Zawartość plecaka zostaje.
 - **Rozdział questów „GTNH Easy Mode”**:
   - lista wszystkich zmian z aktualnymi wartościami z configu,
@@ -24,7 +25,7 @@ Wrzuć jar z [Releases](../../releases) (albo `build/libs/easynh.jar`) do folder
 
 ## Konfiguracja
 
-Plik `config/gtnheasymode.cfg` tworzy się przy pierwszym uruchomieniu. Opcje są podzielone na sekcje `recipes`, `ores`, `tinkers` i `quests`, każda ma opis w pliku. Mnożnik `1.0` wyłącza daną zmianę. Zmiana szybkości receptur wymaga restartu.
+Plik `config/gtnheasymode.cfg` tworzy się przy pierwszym uruchomieniu. Opcje są podzielone na sekcje `recipes`, `ores`, `tinkers`, `crops` i `quests`, każda ma opis w pliku. Mnożnik `1.0` wyłącza daną zmianę. Zmiana szybkości receptur wymaga restartu.
 
 ## Budowanie
 

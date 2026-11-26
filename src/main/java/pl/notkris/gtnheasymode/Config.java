@@ -33,6 +33,20 @@ public class Config {
     public static double minRepairPercentPerIngot = 10.0;
     public static int lapisMaxStacks = 2;
 
+    // Crops (CropsNH). Stat variations: one entry is picked at random and added to the parents' average stat.
+    // Low = parents' lowest fertilizer storage below 50, medium = 50-100 (manual fertilizer), high = 101+ (Crop
+    // Manager).
+    // Spreading = one parent next to the cross crop, breeding = two or more.
+    public static final String CATEGORY_CROPS = "crops";
+    public static double cropGrowthMultiplier = 1.5;
+    public static int cropBreedingChance = 2;
+    public static int[] cropLowSpreadingVariations = { 0, 0, 1 }; // avg +0.33
+    public static int[] cropMedSpreadingVariations = { 0, 1, 1, 2, 3 }; // avg +1.40
+    public static int[] cropHighSpreadingVariations = { 0, 1, 2, 3, 3, 4, 5 }; // avg +2.57
+    public static int[] cropLowBreedingVariations = { 0, 0, 1, 1 }; // avg +0.50
+    public static int[] cropMedBreedingVariations = { 0, 1, 2, 2, 3 }; // avg +1.60
+    public static int[] cropHighBreedingVariations = { 0, 1, 2, 3, 3, 4, 5 }; // avg +2.57
+
     // Quests
     public static final String CATEGORY_QUESTS = "quests";
     public static boolean enableInfoQuest = true;
@@ -139,6 +153,56 @@ public class Config {
             "How many times the Lapis (Luck) modifier can be applied. Each 450 lapis costs one modifier slot and "
                 + "gives up to +3 Fortune/Looting (2 = Fortune VI at 900 lapis). 1 = vanilla Tinkers. Requires restart.");
 
+        cropGrowthMultiplier = configuration
+            .get(
+                CATEGORY_CROPS,
+                "cropGrowthMultiplier",
+                cropGrowthMultiplier,
+                "Growth speed multiplier for all CropsNH crops, on crop sticks and in the Industrial Farm. "
+                    + "Overrides CropsNH's own 'Growth rate multiplier'. 1.0 disables.",
+                0.1,
+                1000.0)
+            .getDouble();
+        cropBreedingChance = configuration.getInt(
+            "cropBreedingChance",
+            CATEGORY_CROPS,
+            cropBreedingChance,
+            1,
+            100,
+            "A cross crop attempts to spread/breed in 1 of N growth cycles (one cycle = 256 ticks). CropsNH default 3.");
+        cropLowSpreadingVariations = variations(
+            configuration,
+            "cropLowSpreadingVariations",
+            cropLowSpreadingVariations,
+            "Stat changes when spreading (one parent) with fertilizer below 50. One value is picked at random "
+                + "for each stat and added to the parent's stat. CropsNH default: -1, 0, 0.");
+        cropMedSpreadingVariations = variations(
+            configuration,
+            "cropMedSpreadingVariations",
+            cropMedSpreadingVariations,
+            "Same, with fertilizer 50-100 (manual fertilizer). CropsNH default: 0.");
+        cropHighSpreadingVariations = variations(
+            configuration,
+            "cropHighSpreadingVariations",
+            cropHighSpreadingVariations,
+            "Same, with fertilizer 101+ (Crop Manager). CropsNH default: 0, 0, 0, 1, 2, 3, 4.");
+        cropLowBreedingVariations = variations(
+            configuration,
+            "cropLowBreedingVariations",
+            cropLowBreedingVariations,
+            "Stat changes when breeding (two or more parents, added to their average) with fertilizer below 50. "
+                + "The lowest fertilizer among the parents counts. CropsNH default: -1, -1, 0, 1, 1.");
+        cropMedBreedingVariations = variations(
+            configuration,
+            "cropMedBreedingVariations",
+            cropMedBreedingVariations,
+            "Same, with fertilizer 50-100. CropsNH default: -2, -1, 0, 1, 2.");
+        cropHighBreedingVariations = variations(
+            configuration,
+            "cropHighBreedingVariations",
+            cropHighBreedingVariations,
+            "Same, with fertilizer 101+. CropsNH default: 0, 0, 0, 1, 2, 3, 4.");
+
         enableInfoQuest = configuration.getBoolean(
             "enableInfoQuest",
             CATEGORY_QUESTS,
@@ -222,5 +286,11 @@ public class Config {
         if (configuration.hasChanged()) {
             configuration.save();
         }
+    }
+
+    private static int[] variations(Configuration configuration, String key, int[] defaults, String comment) {
+        int[] values = configuration.get(CATEGORY_CROPS, key, defaults, comment)
+            .getIntList();
+        return values.length == 0 ? defaults : values;
     }
 }

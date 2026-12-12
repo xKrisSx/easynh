@@ -68,8 +68,8 @@ public class Config {
     // Machines
     public static final String CATEGORY_MACHINES = "machines";
     public static boolean enableSimpleDistillery = true;
-    public static int simpleDistilleryParallelLV = 4;
-    public static int simpleDistilleryParallelMV = 8;
+    public static int simpleDistilleryOutputsLV = 2;
+    public static int simpleDistilleryOutputsMV = 3;
 
     public static void synchronizeConfiguration(File configFile) {
         Configuration configuration = new Configuration(configFile);
@@ -293,23 +293,23 @@ public class Config {
             "enableSimpleDistillery",
             CATEGORY_MACHINES,
             enableSimpleDistillery,
-            "Adds the Simple Electrical Distillery: an LV/MV multiblock running Distillation Tower recipes with one "
-                + "fluid output, picked with a Programmed Circuit. Disabling it breaks machines already placed. "
-                + "Requires restart.");
-        simpleDistilleryParallelLV = configuration.getInt(
-            "simpleDistilleryParallelLV",
+            "Adds the Simple Electrical Distillery: a short LV/MV Distillation Tower giving only the first fluid outputs "
+                + "of a recipe, one per output layer. Disabling it breaks machines already placed. Requires restart.");
+        simpleDistilleryOutputsLV = configuration.getInt(
+            "simpleDistilleryOutputsLV",
             CATEGORY_MACHINES,
-            simpleDistilleryParallelLV,
+            simpleDistilleryOutputsLV,
             1,
-            256,
-            "Simple Electrical Distillery parallels with an LV (or ULV) energy hatch. Parallels do not add EU/t.");
-        simpleDistilleryParallelMV = configuration.getInt(
-            "simpleDistilleryParallelMV",
+            3,
+            "Max fluid outputs of the Simple Electrical Distillery with an LV (or ULV) energy hatch. Each output also "
+                + "needs its own output layer (the tower has 2 or 3).");
+        simpleDistilleryOutputsMV = configuration.getInt(
+            "simpleDistilleryOutputsMV",
             CATEGORY_MACHINES,
-            simpleDistilleryParallelMV,
+            simpleDistilleryOutputsMV,
             1,
-            256,
-            "Simple Electrical Distillery parallels with an MV energy hatch.");
+            3,
+            "Max fluid outputs of the Simple Electrical Distillery with an MV energy hatch.");
 
         if (configuration.hasChanged()) {
             configuration.save();

@@ -65,6 +65,12 @@ public class Config {
     public static boolean enableLootbagQuests = true;
     public static int lootbagQuestCircuitCost = 4;
 
+    // Machines
+    public static final String CATEGORY_MACHINES = "machines";
+    public static boolean enableSimpleDistillery = true;
+    public static int simpleDistilleryParallelLV = 4;
+    public static int simpleDistilleryParallelMV = 8;
+
     public static void synchronizeConfiguration(File configFile) {
         Configuration configuration = new Configuration(configFile);
 
@@ -282,6 +288,28 @@ public class Config {
             1,
             64,
             "Circuits per lootbag.");
+
+        enableSimpleDistillery = configuration.getBoolean(
+            "enableSimpleDistillery",
+            CATEGORY_MACHINES,
+            enableSimpleDistillery,
+            "Adds the Simple Electrical Distillery: an LV/MV multiblock running Distillation Tower recipes with one "
+                + "fluid output, picked with a Programmed Circuit. Disabling it breaks machines already placed. "
+                + "Requires restart.");
+        simpleDistilleryParallelLV = configuration.getInt(
+            "simpleDistilleryParallelLV",
+            CATEGORY_MACHINES,
+            simpleDistilleryParallelLV,
+            1,
+            256,
+            "Simple Electrical Distillery parallels with an LV (or ULV) energy hatch. Parallels do not add EU/t.");
+        simpleDistilleryParallelMV = configuration.getInt(
+            "simpleDistilleryParallelMV",
+            CATEGORY_MACHINES,
+            simpleDistilleryParallelMV,
+            1,
+            256,
+            "Simple Electrical Distillery parallels with an MV energy hatch.");
 
         if (configuration.hasChanged()) {
             configuration.save();

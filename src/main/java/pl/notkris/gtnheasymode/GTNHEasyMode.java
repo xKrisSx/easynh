@@ -14,6 +14,7 @@ import cpw.mods.fml.common.event.FMLServerStartedEvent;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import pl.notkris.gtnheasymode.crops.CropsTweaks;
+import pl.notkris.gtnheasymode.machines.EasyMachines;
 import pl.notkris.gtnheasymode.tinkers.TinkersCompat;
 
 @Mod(
@@ -41,6 +42,8 @@ public class GTNHEasyMode {
             Config.toolXpMultiplier,
             Config.minRepairPercentPerIngot,
             Config.lapisMaxStacks);
+
+        EasyMachines.register();
     }
 
     @Mod.EventHandler
@@ -52,6 +55,7 @@ public class GTNHEasyMode {
 
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
+        EasyMachines.registerRecipes();
         if (Loader.isModLoaded("TConstruct")) {
             TinkersCompat.postInit();
         }

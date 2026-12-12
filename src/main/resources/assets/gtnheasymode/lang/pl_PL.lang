@@ -1,0 +1,14 @@
+gtnheasymode.simple_distillery.type=Destylarka
+gtnheasymode.simple_distillery.info.0=Budżetowa Distillation Tower: wykonuje jej receptury, ale daje tylko jeden z płynów
+gtnheasymode.simple_distillery.info.1=Programmed Circuit N w input busie wybiera N-ty płyn wyjściowy (w kolejności z NEI)
+gtnheasymode.simple_distillery.info.2=Pozostałe płyny przepadają, itemy trafiają do output busa
+gtnheasymode.simple_distillery.info.3=Receptury do MV, bez overclockingu; powyżej napięcia hatcha 1/4 EU/t i 4x czas na każdy tier
+gtnheasymode.simple_distillery.info.4=%s parallele z energy hatchem LV, %s z MV, przy EU/t pojedynczej receptury
+gtnheasymode.simple_distillery.structure.controller=Środek przodu drugiej warstwy
+gtnheasymode.simple_distillery.structure.pipe=Środek drugiej, trzeciej i górnej warstwy
+gtnheasymode.simple_distillery.structure.bottom=Dowolny casing dolnej warstwy
+gtnheasymode.simple_distillery.structure.any_casing=Dowolny casing
+gtnheasymode.simple_distillery.structure.energy=Dowolny casing, LV albo MV
+gtnheasymode.simple_distillery.structure.plus=Kostka 3x3x3, górna warstwa w kształcie plusa (bez rogów)
+gtnheasymode.structure_error.energy_hatch_tier_too_high=Za wysoki tier energy hatcha, max %s
+GT5U.gui.text.recipe_result.gtnheasymode.no_circuit=Brak Programmed Circuit

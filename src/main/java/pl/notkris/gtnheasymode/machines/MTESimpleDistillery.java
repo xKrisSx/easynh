@@ -177,6 +177,7 @@ public class MTESimpleDistillery extends MTEEnhancedMultiBlockBase<MTESimpleDist
             .addInfo(StatCollector.translateToLocalFormatted(key("info.1"), Config.simpleDistilleryOutputsLV, Config.simpleDistilleryOutputsMV))
             .addInfo(tr("info.2"))
             .addInfo(tr("info.3"))
+            .addInfo(StatCollector.translateToLocalFormatted(key("info.4"), fmt(Config.simpleDistilleryDurationMultiplier)))
             .beginVariableStructureBlock(3, 3, 4, 5, 3, 3, false)
             .addController(tr("structure.controller"))
             .addCasing(minCasings(MIN_OUTPUT_LAYERS) + "+", CASING.getLocalizedName(), false)
@@ -393,6 +394,10 @@ public class MTESimpleDistillery extends MTEEnhancedMultiBlockBase<MTESimpleDist
         return "gtnheasymode.simple_distillery." + suffix;
     }
 
+    private static String fmt(double value) {
+        return value == Math.rint(value) ? String.valueOf((long) value) : String.valueOf(value);
+    }
+
     private static String tr(String suffix) {
         return StatCollector.translateToLocal(key(suffix));
     }
@@ -434,7 +439,7 @@ public class MTESimpleDistillery extends MTEEnhancedMultiBlockBase<MTESimpleDist
         /**
          * Copy of the recipe with only the first {@code outputs} fluid outputs, underclocked: while it needs more than
          * the hatch voltage, EU/t / 4 and duration x 4, so the total EU stays the same (an MV recipe on LV: 120 EU/t,
-         * 60 t -> 30 EU/t, 240 t).
+         * 60 t -> 30 EU/t, 240 t). Duration is also multiplied by {@code simpleDistilleryDurationMultiplier}.
          */
         private static GTRecipe shorten(GTRecipe recipe, int outputs, long voltage) {
             GTRecipe copy = recipe.copy();
@@ -444,6 +449,7 @@ public class MTESimpleDistillery extends MTEEnhancedMultiBlockBase<MTESimpleDist
                     copy.mFluidOutputChances = Arrays.copyOf(copy.mFluidOutputChances, outputs);
                 }
             }
+            copy.mDuration = (int) Math.ceil(copy.mDuration * Config.simpleDistilleryDurationMultiplier);
             while (copy.mEUt > voltage && voltage > 0) {
                 copy.mEUt = (copy.mEUt + 3) / 4;
                 copy.mDuration *= 4;

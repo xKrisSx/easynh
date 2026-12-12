@@ -3,6 +3,7 @@ gtnheasymode.simple_distillery.info.0=Niska Distillation Tower: wykonuje jej rec
 gtnheasymode.simple_distillery.info.1=Jeden płyn na warstwę outputów, max %s z energy hatchem LV i %s z MV; reszta przepada
 gtnheasymode.simple_distillery.info.2=Itemy trafiają do output busa
 gtnheasymode.simple_distillery.info.3=Receptury do MV, bez overclockingu; powyżej napięcia hatcha 1/4 EU/t i 4x czas na każdy tier
+gtnheasymode.simple_distillery.info.4=Receptury trwają %sx dłużej niż w Distillation Tower
 gtnheasymode.simple_distillery.structure.controller=Środek przodu drugiej warstwy
 gtnheasymode.simple_distillery.structure.pipe=Środek każdej warstwy nad dolną
 gtnheasymode.simple_distillery.structure.bottom=Dowolny casing dolnej warstwy

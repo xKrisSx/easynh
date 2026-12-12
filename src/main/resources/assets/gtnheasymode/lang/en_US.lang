@@ -3,6 +3,7 @@ gtnheasymode.simple_distillery.info.0=Short Distillation Tower: runs Distillatio
 gtnheasymode.simple_distillery.info.1=One fluid per output layer, max %s with an LV energy hatch and %s with MV; the rest is lost
 gtnheasymode.simple_distillery.info.2=Item outputs go to the output bus
 gtnheasymode.simple_distillery.info.3=Runs recipes up to MV without overclocking; above the hatch voltage at 1/4 EU/t and 4x duration per tier
+gtnheasymode.simple_distillery.info.4=Recipes take %sx longer than in a Distillation Tower
 gtnheasymode.simple_distillery.structure.controller=Front center of the second layer
 gtnheasymode.simple_distillery.structure.pipe=Center of every layer above the bottom one
 gtnheasymode.simple_distillery.structure.bottom=Any bottom layer casing

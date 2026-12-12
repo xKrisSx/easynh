@@ -33,6 +33,11 @@ public final class EasyMachines {
         GTNHEasyMode.LOG.info("Registered Simple Electrical Distillery (MetaTileEntity id {})", SIMPLE_DISTILLERY_ID);
     }
 
+    /** The controller, or null when the machine is disabled. */
+    public static ItemStack getSimpleDistillery() {
+        return simpleDistillery == null ? null : simpleDistillery.copy();
+    }
+
     public static void registerRecipes() {
         if (simpleDistillery == null) return;
 

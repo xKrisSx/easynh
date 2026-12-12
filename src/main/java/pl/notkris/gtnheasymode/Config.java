@@ -70,6 +70,8 @@ public class Config {
     public static boolean enableSimpleDistillery = true;
     public static int simpleDistilleryOutputsLV = 2;
     public static int simpleDistilleryOutputsMV = 3;
+    public static double simpleDistilleryDurationMultiplier = 1.25;
+    public static boolean enableSimpleDistilleryQuest = true;
 
     public static void synchronizeConfiguration(File configFile) {
         Configuration configuration = new Configuration(configFile);
@@ -310,6 +312,23 @@ public class Config {
             1,
             3,
             "Max fluid outputs of the Simple Electrical Distillery with an MV energy hatch.");
+        simpleDistilleryDurationMultiplier = configuration
+            .get(
+                CATEGORY_MACHINES,
+                "simpleDistilleryDurationMultiplier",
+                simpleDistilleryDurationMultiplier,
+                "Simple Electrical Distillery recipes take this many times longer than in a Distillation Tower "
+                    + "(after recipeSpeedMultiplier), at the same EU/t.",
+                0.1,
+                100.0)
+            .getDouble();
+        enableSimpleDistilleryQuest = configuration.getBoolean(
+            "enableSimpleDistilleryQuest",
+            CATEGORY_QUESTS,
+            enableSimpleDistilleryQuest,
+            "Adds a Simple Electrical Distillery quest to GTNH's 'Working with Oil' chapter, after 'Simple "
+                + "Distillation': show the controller, 64 Sulfuric Light Fuel and 32 Sulfuric Heavy Fuel cells for "
+                + "2 LV lootbags (Fortune III), 64 Oil cells and 16 Large Steel Fluid Pipes.");
 
         if (configuration.hasChanged()) {
             configuration.save();

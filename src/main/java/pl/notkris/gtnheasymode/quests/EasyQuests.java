@@ -6,6 +6,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
+import net.minecraft.enchantment.Enchantment;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -28,9 +29,12 @@ import cpw.mods.fml.common.registry.GameRegistry;
 import detrav.enums.IDDetraveMetaGeneratedTool01;
 import detrav.items.DetravMetaGeneratedTool01;
 import gregtech.api.enums.Materials;
+import gregtech.api.enums.OrePrefixes;
 import gregtech.api.items.MetaGeneratedTool;
+import gregtech.api.util.GTOreDictUnificator;
 import pl.notkris.gtnheasymode.Config;
 import pl.notkris.gtnheasymode.GTNHEasyMode;
+import pl.notkris.gtnheasymode.machines.EasyMachines;
 import tconstruct.library.crafting.ToolBuilder;
 import tconstruct.tools.TinkerTools;
 
@@ -38,7 +42,8 @@ import tconstruct.tools.TinkerTools;
  * Adds a small "GTNH Easy Mode" chapter to the quest book: an info quest listing what the addon changes, iron ingots
  * for an iron Tinkers' Hammer / Lumber Axe, diamonds for Extra Utilities' Healing Axe, an Ore Finder Wand for a
  * high-durability Prospector's Scanner (LV), (repeatable) Woven Cotton for Forestry's Woven Silk and (repeatable)
- * circuits for the lootbag of their tier, each unlocked by GTNH's main quest of the next tier.
+ * circuits for the lootbag of their tier, each unlocked by GTNH's main quest of the next tier. One more quest, for the
+ * Simple Electrical Distillery, goes into GTNH's own "Working with Oil" chapter.
  * <p>
  * Called whenever BetterQuesting (re)loads its quest database, right after it was cleared, so the quests survive
  * default database reloads and quest progress is restored for them like for any other quest.
@@ -52,6 +57,11 @@ public final class EasyQuests {
     private static final UUID INFO_QUEST_ID = id("quest.info");
     private static final UUID HEALING_AXE_QUEST_ID = id("quest.healing_axe");
     private static final UUID PROSPECTOR_QUEST_ID = id("quest.prospector_scanner");
+    private static final UUID SIMPLE_DISTILLERY_QUEST_ID = id("quest.simple_distillery");
+
+    private static final UUID OIL_QUEST_LINE_ID = new UUID(0L, 15L); // GTNH "Working with Oil"
+    private static final UUID SIMPLE_DISTILLATION_QUEST_ID = gtnhQuest(2984); // GTNH "Simple Distillation"
+    private static final int LV_LOOTBAG_META = 4;
 
     /** Forestry craftingMaterial metas: pulsatingDust, pulsatingMesh, silkWisp, wovenSilk, ... */
     private static final int WOVEN_SILK_META = 3;
@@ -83,6 +93,7 @@ public final class EasyQuests {
     }
 
     public static void inject() {
+        addSimpleDistilleryQuest();
         if (!Config.enableInfoQuest && !Config.enableToolQuests
             && !Config.enableHealingAxeQuest
             && !Config.enableProspectorQuest
@@ -276,6 +287,74 @@ public final class EasyQuests {
         }
     }
 
+    /**
+     * Quest right after GTNH's "Simple Distillation", placed next to it. Runs after the quest lines were read but
+     * before the quests, so the chapter already exists.
+     */
+    private static void addSimpleDistilleryQuest() {
+        if (!Config.enableSimpleDistilleryQuest) return;
+        try {
+            IQuestLine oilLine = QuestLineDatabase.INSTANCE.get(OIL_QUEST_LINE_ID);
+            ItemStack controller = EasyMachines.getSimpleDistillery();
+            Item lootbag = GameRegistry.findItem("enhancedlootbags", "lootbag");
+            ItemStack lightFuel = GTOreDictUnificator.get(OrePrefixes.cell, Materials.SulfuricLightFuel, 64);
+            ItemStack heavyFuel = GTOreDictUnificator.get(OrePrefixes.cell, Materials.SulfuricHeavyFuel, 32);
+            ItemStack oilCells = GTOreDictUnificator.get(OrePrefixes.cell, Materials.Oil, 64);
+            ItemStack pipes = GTOreDictUnificator.get(OrePrefixes.pipeLarge, Materials.Steel, 16);
+            if (oilLine == null || controller == null
+                || lootbag == null
+                || lightFuel == null
+                || heavyFuel == null
+                || oilCells == null
+                || pipes == null) {
+                GTNHEasyMode.LOG.warn(
+                    "Simple Electrical Distillery quest not added: machine disabled, 'Working with Oil' chapter or "
+                        + "one of the items not found");
+                return;
+            }
+
+            // Fortune III keeps EnhancedLootBags from mixing in the trash group
+            ItemStack bags = new ItemStack(lootbag, 2, LV_LOOTBAG_META);
+            bags.addEnchantment(Enchantment.fortune, 3);
+
+            IQuest quest = new QuestInstance();
+            quest.setProperty(NativeProps.NAME, "A Short Tower");
+            quest.setProperty(
+                NativeProps.DESC,
+                "One fraction at a time gets slow. The Simple Electrical Distillery is a short Distillation Tower "
+                    + "you can build already in LV: it runs Distillation Tower recipes, but only the first fluids "
+                    + "come out, one per output layer (2 with an LV energy hatch, 3 with MV, the rest is lost).\n\n"
+                    + "Build it from Solid Steel Machine Casings with Steel Pipe Casings up the middle: a 3x3 bottom "
+                    + "layer for the inputs, the controller layer and one more layer (each with an output hatch) and "
+                    + "a plus-shaped top. Add one more output layer for the third fluid. Recipes above the hatch "
+                    + "voltage run at 1/4 EU/t and 4x duration.\n\nShow the controller and some of what it made.");
+            quest.setProperty(NativeProps.ICON, new BigItemStack(controller));
+            quest.setProperty(NativeProps.VISIBILITY, EnumQuestVisibility.NORMAL);
+            quest.setProperty(NativeProps.REPEAT_TIME, -1);
+
+            TaskRetrieval task = new TaskRetrieval(); // not consumed, just shown
+            task.requiredItems.add(new BigItemStack(controller));
+            task.requiredItems.add(new BigItemStack(lightFuel));
+            task.requiredItems.add(new BigItemStack(heavyFuel));
+            quest.getTasks()
+                .add(0, task);
+
+            RewardItem reward = new RewardItem();
+            reward.items.add(new BigItemStack(bags));
+            reward.items.add(new BigItemStack(oilCells));
+            reward.items.add(new BigItemStack(pipes));
+            quest.getRewards()
+                .add(0, reward);
+
+            quest.setRequirements(Collections.singletonList(SIMPLE_DISTILLATION_QUEST_ID));
+            QuestDatabase.INSTANCE.put(SIMPLE_DISTILLERY_QUEST_ID, quest);
+            oilLine.put(SIMPLE_DISTILLERY_QUEST_ID, new QuestLineEntry(84, 192)); // right of Simple Distillation
+            GTNHEasyMode.LOG.info("Added Simple Electrical Distillery quest to 'Working with Oil'");
+        } catch (Exception e) {
+            GTNHEasyMode.LOG.error("Failed to add the Simple Electrical Distillery quest", e);
+        }
+    }
+
     /** Built from the current config, so it always matches what is actually active. */
     private static String infoText() {
         StringBuilder sb = new StringBuilder();
@@ -327,6 +406,15 @@ public final class EasyQuests {
             sb.append("- Crafting table recipe for Woven Backpacks (Miner's, Digger's, Forester's, Hunter's, ")
                 .append("Adventurer's, Builder's): the normal backpack in the middle, 8 Woven Silk around it. ")
                 .append("Its contents are kept.\n");
+        }
+        if (Config.enableSimpleDistillery) {
+            sb.append("- Simple Electrical Distillery: a short LV/MV Distillation Tower giving the first ")
+                .append(Config.simpleDistilleryOutputsLV)
+                .append(" (LV) or ")
+                .append(Config.simpleDistilleryOutputsMV)
+                .append(" (MV) fluids of a recipe, ")
+                .append(fmt(Config.simpleDistilleryDurationMultiplier))
+                .append("x slower. Quest in 'Working with Oil'.\n");
         }
         sb.append("- This quest chapter, trading simple materials for:\n");
         if (Config.enableToolQuests) {

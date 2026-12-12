@@ -102,3 +102,6 @@ addon.late.local.gradle.kts
 *.ipr
 *.iws
 layout.json
+
+# Working notes (plans, analyses), not part of the mod #
+workspace/
